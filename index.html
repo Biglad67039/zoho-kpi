@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive KPI Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: matchday broadcast desk, confident and plain
+   IDEA: a stadium control room where one football travels the whole production line
+   PICTURE: animated pitch pipeline with two talking presenters
+   COLOUR and TYPE: client palette on near-black pitch, Bricolage headings, Instrument body
+   LAYOUT: hero scene, flow, demo, answers, method, trust, proof, questions */
+:root{--bg:#020D0A;--ink:#F6FCF7;--gold:#FFD16B;--mint:#4CF0A8;--sky:#84D2FF;--mute:#a9bdb2;--line:rgba(246,252,247,.12);--card:rgba(246,252,247,.04)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch;color:#dbe8e0}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:radial-gradient(1200px 600px at 80% 0%,rgba(76,240,168,.14),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(132,210,255,.10),transparent 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.lead{font-size:19px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mint);background:rgba(76,240,168,.06)}
+.scene{width:100%;aspect-ratio:16/11;border-radius:22px;background:linear-gradient(160deg,#04221a,#02120d);border:1px solid var(--line);overflow:hidden;position:relative}
+.scene svg{width:100%;height:100%;display:block}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;transition:border-color .4s,background .4s,transform .4s}
+.step .n{color:var(--gold)}
+.step.on{border-color:var(--mint);background:rgba(76,240,168,.08);transform:translateY(-3px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--mint);height:44px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--mint);line-height:1}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.out div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.out b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;color:var(--sky)}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.bar{height:10px;border-radius:99px;background:rgba(246,252,247,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .5s}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500}
+td:first-child{font-weight:600;width:24%}
+ol.work{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:w}
+ol.work li{counter-increment:w;border-left:3px solid var(--sky);padding:6px 0 6px 18px}
+ol.work li::before{content:"Step " counter(w);display:block;color:var(--sky);font-family:"JetBrains Mono",monospace;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.card h3{color:var(--mint)}
+.gold h3{color:var(--gold)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.q{border:1px dashed rgba(255,209,107,.5);border-radius:16px;padding:20px}
+.q span{color:var(--gold)}
+footer{padding:30px max(5vw,16px);color:var(--mute);border-top:1px solid var(--line)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:4px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Instrument Sans";cursor:pointer}.chip.on{border-color:var(--mint);background:rgba(76,240,168,.12);color:var(--mint)}.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--mint)}.auto li{margin:8px 0;padding:10px 14px;border-left:3px solid var(--mint);background:rgba(76,240,168,.05);border-radius:0 10px 10px 0;list-style:none}.auto{padding:0;margin:12px 0 0}.talkA{animation:talk 3.2s infinite}
+.talkB{animation:talk 3.2s 1.6s infinite}
+@keyframes talk{0%,45%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(4px)}}
+@media(max-width:900px){.hgrid,.demo{grid-template-columns:minmax(0,1fr)}.grid6,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid6,.cards,.qs,ol.work,.out{grid-template-columns:minmax(0,1fr)}table{font-size:14px}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0;width:auto!important}td:first-child{color:var(--gold)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div class="h-in">
+      <p class="mono" style="color:var(--gold)">Proposal: Zoho Analytics executive reporting</p>
+      <h1>Your Zoho data already knows how the business is doing. Leadership just cannot see it yet.</h1>
+      <p class="lead">I will review your Zoho CRM data model, agree a clear KPI framework, then build executive dashboards that show lead sources, the funnel, revenue and patient segments with period over period comparisons.</p>
+      <div class="tags mono"><span class="tag">Zoho Analytics</span><span class="tag">Zoho CRM Plus</span><span class="tag">Zoho Flow</span><span class="tag">Webhooks</span><span class="tag">APIs</span></div>
+    </div>
+    <div class="scene h-in" aria-label="Animated illustration of Zoho apps feeding one executive dashboard">
+      <svg viewBox="0 0 640 440" role="img">
+        <defs><linearGradient id="col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b22"/><stop offset="1" stop-color="#061a14"/></linearGradient>
+        <path id="a1" d="M110 80 C230 80 260 200 330 210"/><path id="a2" d="M110 170 C220 170 260 210 330 215"/><path id="a3" d="M110 260 C220 260 260 220 330 220"/><path id="a4" d="M110 350 C230 350 260 230 330 225"/></defs>
+        <g font-family="JetBrains Mono" font-size="12" text-anchor="middle">
+          <rect x="20" y="58" width="96" height="44" rx="10" fill="url(#col)" stroke="#84D2FF"/><text x="68" y="84" fill="#84D2FF">CRM</text>
+          <rect x="20" y="148" width="96" height="44" rx="10" fill="url(#col)" stroke="#84D2FF"/><text x="68" y="174" fill="#84D2FF">Bookings</text>
+          <rect x="20" y="238" width="96" height="44" rx="10" fill="url(#col)" stroke="#84D2FF"/><text x="68" y="264" fill="#84D2FF">Marketing</text>
+          <rect x="20" y="328" width="96" height="44" rx="10" fill="url(#col)" stroke="#84D2FF"/><text x="68" y="354" fill="#84D2FF">SalesIQ</text>
+        </g>
+        <g fill="none" stroke="rgba(132,210,255,.3)" stroke-width="2" stroke-dasharray="5 7"><use href="#a1"/><use href="#a2"/><use href="#a3"/><use href="#a4"/></g>
+        <circle r="7" fill="#4CF0A8"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#a1"/></animateMotion></circle>
+        <circle r="7" fill="#4CF0A8"><animateMotion dur="3s" begin=".7s" repeatCount="indefinite"><mpath href="#a2"/></animateMotion></circle>
+        <circle r="7" fill="#4CF0A8"><animateMotion dur="3s" begin="1.4s" repeatCount="indefinite"><mpath href="#a3"/></animateMotion></circle>
+        <circle r="7" fill="#4CF0A8"><animateMotion dur="3s" begin="2.1s" repeatCount="indefinite"><mpath href="#a4"/></animateMotion></circle>
+        <rect x="330" y="60" width="290" height="320" rx="18" fill="#04190f" stroke="#FFD16B"/>
+        <text x="350" y="92" font-family="JetBrains Mono" font-size="12" fill="#FFD16B">Executive summary</text>
+        <g font-family="Instrument Sans" fill="#F6FCF7">
+          <rect x="350" y="106" width="120" height="64" rx="10" fill="rgba(76,240,168,.08)"/><text x="362" y="130" font-size="12" fill="#a9bdb2">New leads</text><text x="362" y="156" font-size="20" font-weight="700">+12%</text>
+          <rect x="482" y="106" width="120" height="64" rx="10" fill="rgba(132,210,255,.08)"/><text x="494" y="130" font-size="12" fill="#a9bdb2">Revenue</text><text x="494" y="156" font-size="20" font-weight="700">+8%</text>
+        </g>
+        <g fill="#4CF0A8"><rect x="360" y="196" width="230" height="22" rx="4"/><rect x="380" y="224" width="190" height="22" rx="4" opacity=".85"/><rect x="400" y="252" width="150" height="22" rx="4" opacity=".7"/><rect x="420" y="280" width="110" height="22" rx="4" opacity=".55"/></g>
+        <g class="pulse"><circle cx="560" cy="340" r="24" fill="none" stroke="#84D2FF" stroke-width="10" stroke-dasharray="90 60"/><circle cx="560" cy="340" r="24" fill="none" stroke="#FFD16B" stroke-width="10" stroke-dasharray="40 111" stroke-dashoffset="-90"/></g>
+        <text x="360" y="345" font-family="JetBrains Mono" font-size="11" fill="#a9bdb2">Illustrative figures</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Six steps across your three milestones</h2>
+  <p>Discovery first, so every dashboard answers a question leadership actually asks.</p>
+  <div class="grid6" id="flow"></div>
+</div></section>
+
+<section class="band rv" style="background:rgba(132,210,255,.04)"><div class="wrap">
+  <h2>Try it: a period over period KPI scorecard</h2>
+  <p>Switch the comparison period. This is the kind of scorecard your executive summary will open with.</p>
+  <div id="per" style="margin-top:10px"></div>
+  <div class="cards" id="kpis"></div>
+  <div class="panel" style="margin-top:18px">
+    <h3>Conversion funnel</h3>
+    <div id="fun"></div>
+  </div>
+  <p class="note">Example data only. Your dashboards will use your real Zoho data.</p>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Your questions, answered</h2>
+  <table><thead><tr><th>You asked</th><th>My answer</th></tr></thead><tbody>
+    <tr><td>Zoho Analytics projects</td><td>Honestly, none delivered in Zoho Analytics yet. My dashboard work has been custom built, including a tabbed client dashboard and a reporting dashboard for an ad agency.</td></tr>
+    <tr><td>Zoho apps connected</td><td>I would use the native Zoho Analytics connectors for CRM, Bookings, Marketing Automation and SalesIQ first, and Zoho Flow or the API only where a native sync falls short.</td></tr>
+    <tr><td>Source with no public API</td><td>A webhook receiver or scheduled file export that lands rows in a staging table, cleaned and appended on a schedule, so the BI tool always reads tidy data.</td></tr>
+    <tr><td>Certifications</td><td>No Zoho certifications.</td></tr>
+    <tr><td>Fee and timeline</td><td>I would work inside your milestone ranges. A firm fee and timeline come after Milestone 1, once the data model is reviewed.</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band rv" style="background:rgba(76,240,168,.04)"><div class="wrap">
+  <h2>How I would work</h2>
+  <ol class="work">
+    <li><h3>Review the CRM data model</h3>Modules, fields, relationships and data quality across your Zoho apps.</li>
+    <li><h3>Agree the KPI framework</h3>Define each metric, its formula and its owner with your team.</li>
+    <li><h3>Wireframe the dashboards</h3>Layout of every scorecard and chart, approved before building.</li>
+    <li><h3>Build reports and visuals</h3>Scorecards with MoM, QoQ and YoY, funnels, bar, donut and utilisation views.</li>
+    <li><h3>Revise with you</h3>One structured revision cycle on real data.</li>
+    <li><h3>Document and hand off</h3>Data dictionary, dashboard logic, data flows and integration recommendations.</li>
+  </ol>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Handled with healthcare care</h2>
+  <div class="cards">
+    <div class="card"><h3>Least data needed</h3><p>Dashboards use aggregated figures, with patient level detail only where a report truly needs it.</p></div>
+    <div class="card"><h3>Role based access</h3><p>Sharing permissions set so each viewer sees only what their role allows.</p></div>
+    <div class="card"><h3>NDA first</h3><p>Happy to sign your NDA before receiving detailed requirements.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv" style="background:rgba(255,209,107,.04)"><div class="wrap">
+  <h2>What you gain, and why me</h2>
+  <div class="cards">
+    <div class="card gold"><h3>One source of truth</h3><p>Leadership sees leads, funnel, revenue and patients in one place.</p></div>
+    <div class="card gold"><h3>Clear spend decisions</h3><p>Lead source attribution shows which channels actually bring patients.</p></div>
+    <div class="card gold"><h3>Integration strength</h3><p>My background is connecting systems with APIs and webhooks, which is the hard part of multi source reporting.</p></div>
+  </div>
+  <h3 style="margin-top:34px">Similar work</h3>
+  <div class="cards">
+    <div class="card"><h3>Client dashboard</h3><p>A tabbed dashboard built for a wellness client's Claude Cowork system.</p></div>
+    <div class="card"><h3>Ad reporting automation</h3><p>Weekly Meta and Google Ads reports delivered to an agency's clients.</p></div>
+    <div class="card"><h3>CRM integrations</h3><p>GoHighLevel to ActiveCampaign lead sync and multi brand CRM automation.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Two things I need to know</h2>
+  <div class="qs">
+    <div class="q"><span class="mono">Question 1</span><p style="margin-top:8px">Which data source outside Zoho needs to come into Analytics, for example a patient system or billing tool?</p></div>
+    <div class="q"><span class="mono">Question 2</span><p style="margin-top:8px">Who will use the executive dashboards, and how often do they review them?</p></div>
+  </div>
+</div></section>
+
+<footer class="mono">Prepared by Toheeb</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const steps=[["Data review","Milestone 1: audit the CRM data model."],["KPI framework","Milestone 1: define every metric."],["Wireframes","Milestone 1: approve layouts."],["Build","Milestone 2: reports and visuals."],["Revise","Milestone 2: one revision cycle."],["Hand off","Milestone 3: docs and data dictionary."]];
+const flow=document.getElementById('flow');
+flow.innerHTML=steps.map((s,i)=>'<div class="step'+(i?'':' on')+'"><div class="n mono">Step '+(i+1)+'</div><h3>'+s[0]+'</h3><p style="margin:0">'+s[1]+'</p></div>').join('');
+const els=[...flow.children];let k=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{els[k].classList.remove('on');k=(k+1)%els.length;els[k].classList.add('on')},2200);
+const per=['Month over month','Quarter over quarter','Year over year'];let p=0;
+const data=[["New leads",[420,1250,4900],[6,11,24]],["Booked consultations",[180,540,2100],[4,9,18]],["Revenue",[92000,270000,1040000],[3,7,15]],["Cost per patient",[38,40,44],[-5,-3,-9]]];
+const fn=[["Leads",1250],["Qualified",760],["Booked",540],["Attended",470],["Became patients",310]];
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1000?n.toLocaleString('en-US'):String(n);
+const draw=()=>{$('per').innerHTML=per.map((x,i)=>'<button class="chip'+(i===p?' on':'')+'" data-p="'+i+'">'+x+'</button>').join('');
+$('kpis').innerHTML=data.map(d=>{const c=d[2][p];const good=d[0]==='Cost per patient'?c<0:c>0;return '<div class="card"><p class="mono" style="color:var(--mute);margin:0">'+d[0]+'</p><div class="big" style="font-size:36px;color:var(--ink);margin:6px 0">'+(d[0]==='Revenue'?'$':'')+(d[0]==='Cost per patient'?'$':'')+fmt(d[1][p])+'</div><span style="color:'+(good?'var(--mint)':'#ff8a8a')+';font-weight:600">'+(c>0?'+':'')+c+'% vs previous</span></div>'}).join('');
+$('fun').innerHTML=fn.map(f=>'<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><span>'+f[0]+'</span><span class="mono">'+f[1]+'</span></div><div class="bar"><i style="width:'+Math.round(f[1]/fn[0][1]*100)+'%"></i></div></div>').join('');};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){p=+b.dataset.p;draw();}});draw();
+if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);gsap.from('.h-in',{y:30,opacity:0,duration:.9,stagger:.15,ease:'power3.out'});document.querySelectorAll('.rv').forEach(s=>gsap.from(s,{y:40,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:s,start:'top 85%'}}));}
+}
+</script>
+</body>
+</html>
